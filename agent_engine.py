@@ -1,7 +1,12 @@
+__import__("pysqlite3")
+import sys
+sys.modules["sqlite3"] = sys.modules.pop("pysqlite3")
+
+
 import operator
 from typing import Annotated, List, Literal, TypedDict
 
-from duckduckgo_search import DDGS
+from ddgs import DDGS
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_core.output_parsers import StrOutputParser
